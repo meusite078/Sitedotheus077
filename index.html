@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7dce6">
+<title>Uma surpresa para você ♥️</title>
+<style>
+:root{--ink:#6d344e;--shadow:0 12px 38px rgba(104,43,73,.16)}
+*{box-sizing:border-box}
+html{min-height:100%;background:#f9e7ed;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:Georgia,"Times New Roman",serif;color:var(--ink);overflow-x:hidden}
+button{font:inherit;-webkit-tap-highlight-color:transparent}
+.app{position:relative;min-height:100vh;min-height:100dvh;isolation:isolate;overflow:clip}
+.scene{display:none;position:relative;width:100%;min-height:100vh;min-height:100dvh;padding:calc(34px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom));align-items:center;justify-content:center;overflow:visible}
+.scene.active{display:flex;animation:sceneIn .45s ease both}
+@keyframes sceneIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.birthday{background:radial-gradient(ellipse at 15% 12%,rgba(255,255,255,.95),transparent 36%),radial-gradient(ellipse at 85% 85%,rgba(246,195,210,.8),transparent 38%),linear-gradient(135deg,#fcecf0,#f7e2e8 38%,#f8eee4 72%,#eee5f7)}
+.romance{background:radial-gradient(ellipse at 12% 10%,rgba(255,222,235,.22),transparent 32%),radial-gradient(ellipse at 90% 90%,rgba(224,174,195,.2),transparent 35%),linear-gradient(145deg,#501f3b,#78344f 38%,#a34e6c 72%,#4b254b);color:#fff4f7}
+.panel{width:min(900px,100%);margin:auto;position:relative;z-index:2;text-align:center;padding:clamp(22px,4vw,48px);border:1px solid rgba(255,255,255,.78);border-radius:26px;background:rgba(255,250,248,.96);box-shadow:var(--shadow);overflow-wrap:anywhere}
+.romance .panel{background:rgba(75,31,55,.96);border-color:rgba(255,225,237,.38);box-shadow:0 18px 50px rgba(23,5,20,.25)}
+h1,p{font-weight:700;line-height:1.55;margin:0}
+h1{font-size:clamp(27px,5vw,50px);line-height:1.35}
+.opening{font-size:clamp(29px,6vw,56px);text-shadow:0 3px 20px rgba(185,93,125,.18)}
+.message{font-size:clamp(17px,2.4vw,23px);line-height:1.75;overflow-wrap:anywhere}
+.message p+p{margin-top:1.35em}
+.subline{margin-top:20px;font-size:clamp(19px,3vw,27px)}
+.ornament{font-size:clamp(21px,3vw,30px);letter-spacing:5px;margin-bottom:18px}
+.next,.choice{border:1px solid rgba(255,255,255,.85);cursor:pointer;color:#fff;background:linear-gradient(135deg,#d58aa5,#b9577b 55%,#9d496d);border-radius:999px;padding:14px 25px;font-weight:800;font-size:clamp(17px,2.7vw,22px);box-shadow:0 8px 20px rgba(133,54,89,.23);touch-action:manipulation;min-height:52px}
+.next{margin-top:26px}
+.next:active,.choice:active{transform:scale(.97)}
+.romance .next,.romance .choice{background:linear-gradient(135deg,#f0a9c1,#c85e83 55%,#a9436b)}
+.question{font-size:clamp(27px,5vw,49px);margin-bottom:25px}
+.choices{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;position:relative;min-height:64px}
+.choice{min-width:118px}
+#noBtn{position:relative;z-index:5}
+#yesBtn{background:linear-gradient(135deg,#f2b5c9,#d95c87 60%,#b83f70)}
+.proposal{width:min(960px,100%)}
+.celebration{display:none}
+.celebration.show{display:block;animation:reveal .7s both}
+.celebration .message{font-size:clamp(16px,2.25vw,22px);line-height:1.72}
+.celebration .second{margin-top:1.7em;padding-top:1.3em;border-top:1px solid rgba(255,255,255,.32)}
+@keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.floaties{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.floaty{position:absolute;bottom:-60px;opacity:0;animation:floatUp var(--dur,12s) linear infinite;animation-delay:var(--delay,0s);filter:drop-shadow(0 3px 6px rgba(130,55,85,.12));will-change:transform}
+@keyframes floatUp{0%{transform:translate3d(0,0,0) rotate(-8deg) scale(.75);opacity:0}12%{opacity:.5}85%{opacity:.42}100%{transform:translate3d(var(--drift,30px),-115vh,0) rotate(18deg) scale(1.1);opacity:0}}
+.sparkle{position:fixed;width:4px;height:4px;border-radius:50%;background:#fff9d9;box-shadow:0 0 9px 3px rgba(255,239,189,.65);pointer-events:none;z-index:1;animation:twinkle 3.5s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:.8;transform:scale(1.4)}}
+.confetti{position:fixed;top:-20px;width:8px;height:13px;z-index:8;pointer-events:none;animation:confettiFall var(--fall,3.5s) linear forwards}
+@keyframes confettiFall{to{transform:translate3d(var(--x,40px),110vh,0) rotate(800deg);opacity:.1}}
+.celebrate-emoji{position:fixed;bottom:-50px;z-index:9;pointer-events:none;animation:burst var(--speed,4s) ease-out forwards}
+@keyframes burst{0%{transform:translateY(0) scale(.5);opacity:0}12%{opacity:1}100%{transform:translateY(-115vh) translateX(var(--side,30px)) scale(1.25) rotate(35deg);opacity:0}}
+.progress{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:20;opacity:.85;pointer-events:none}
+.progress span{width:7px;height:7px;border-radius:50%;background:rgba(120,61,88,.25)}
+.progress span.on{background:#b75d7d;box-shadow:0 0 0 3px rgba(183,93,125,.12)}
+@media(max-width:600px){
+ .scene{align-items:flex-start;padding:calc(38px + env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom))}
+ .panel{width:100%;padding:24px 17px;border-radius:22px}
+ .message{font-size:clamp(16px,4.2vw,19px);line-height:1.68}
+ .message p+p{margin-top:1.2em}
+ .ornament{margin-bottom:14px}
+ .next{margin-top:22px;width:auto;max-width:100%;padding:13px 22px}
+ .choices{gap:12px}
+ .choice{min-width:110px;padding:13px 18px}
+ .question{font-size:clamp(26px,7vw,36px);line-height:1.4}
+ .celebration .message{font-size:clamp(15px,4vw,18px)}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <div class="floaties" id="floaties" aria-hidden="true"></div>
+ <div class="progress" id="progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+
+ <section class="scene birthday active" data-scene="0">
+  <div class="panel">
+   <div class="ornament">🎈 ✨ 🎂 ✨ 🎈</div>
+   <h1 class="opening">𝐇𝐚𝐩𝐩𝐲 𝐛𝐢𝐫𝐭𝐡𝐝𝐚𝐲 𝐌𝐞𝐮 𝐚𝐦𝐨𝐫<br>♥️🥹🥳</h1>
+   <button class="next">👉🏼𝐩𝐫ó𝐱𝐢𝐦𝐨♥️</button>
+  </div>
+ </section>
+
+ <section class="scene birthday" data-scene="1">
+  <div class="panel message">
+   <div class="ornament">🥳 🤍 🎂 🎈 ✨</div>
+   <p>𝐇𝐨𝐣𝐞 𝐞 𝐮𝐦𝐚 𝐝𝐢𝐚 𝐦𝐮𝐢𝐭𝐨 𝐞𝐬𝐩𝐞𝐜𝐢𝐚𝐥, 𝐩𝐨𝐢𝐬 é 𝐨 𝐝𝐢𝐚 𝐞𝐦 𝐪𝐮𝐞 𝐃𝐞𝐮𝐬 𝐩𝐫𝐞𝐬𝐞𝐧𝐭𝐞𝐨𝐮 𝐨 𝐦𝐮𝐧𝐝𝐨 𝐜𝐨𝐦 𝐮𝐦𝐚 𝐩𝐞𝐬𝐬𝐨𝐚 𝐭ã𝐨 𝐥𝐢𝐧𝐝𝐚 𝐞 𝐞𝐬𝐩𝐞𝐜𝐢𝐚𝐥 𝐜𝐨𝐦𝐨 𝐯𝐨𝐜ê. 𝐐𝐮𝐞𝐫𝐨 𝐭𝐞 𝐝𝐞𝐬𝐞𝐣𝐚𝐫 𝐭𝐨𝐝𝐚 𝐚 𝐟𝐞𝐥𝐢𝐜𝐢𝐝𝐚𝐝𝐞 𝐝𝐞𝐬𝐬𝐞 𝐦𝐮𝐧𝐝𝐨, 𝐪𝐮𝐞 𝐧𝐮𝐧𝐜𝐚 𝐟𝐚𝐥𝐭𝐞𝐦 𝐦𝐨𝐭𝐢𝐯𝐨𝐬 𝐩𝐚𝐫𝐚 𝐬𝐨𝐫𝐫𝐢𝐫, 𝐬𝐨𝐧𝐡𝐨𝐬 𝐩𝐚𝐫𝐚 𝐫𝐞𝐚𝐥𝐢𝐳𝐚𝐫 𝐞 𝐚𝐦𝐨𝐫 𝐩𝐚𝐫𝐚 𝐫𝐞𝐜𝐞𝐛𝐞𝐫. 🤍🎂🎈🥳</p>
+   <p>𝐓𝐚𝐥𝐯𝐞𝐳 𝐧𝐞𝐬𝐬𝐞 𝐦𝐨𝐦𝐞𝐧𝐭𝐨 𝐞𝐮 𝐚𝐢𝐧𝐝𝐚 𝐧ã𝐨 𝐭𝐞𝐧𝐡𝐚 𝐨 𝐩𝐫𝐢𝐯𝐢𝐥é𝐠𝐢𝐨 𝐝𝐞 𝐭𝐞 𝐜𝐡𝐚𝐦𝐚𝐫 𝐝𝐞 𝐦𝐢𝐧𝐡𝐚 𝐧𝐚𝐦𝐨𝐫𝐚𝐝𝐚, 𝐦𝐚𝐬 𝐭𝐞𝐧𝐡𝐨 𝐮𝐦 𝐜𝐚𝐫𝐢𝐧𝐡𝐨 𝐞𝐧𝐨𝐫𝐦𝐞 𝐩𝐨𝐫 𝐯𝐨𝐜ê 𝐞 𝐮𝐦 𝐝𝐞𝐬𝐞𝐣𝐨 𝐬𝐢𝐧𝐜𝐞𝐫𝐨 𝐝𝐞 𝐟𝐚𝐳𝐞𝐫 𝐩𝐚𝐫𝐭𝐞 𝐝𝐚 𝐬𝐮𝐚 𝐟𝐞𝐥𝐢𝐜𝐢𝐝𝐚𝐝𝐞. 𝐐𝐮𝐞𝐫𝐨 𝐬𝐞𝐫 𝐚𝐥𝐠𝐮é𝐦 𝐪𝐮𝐞 𝐭𝐞 𝐟𝐚ç𝐚 𝐬𝐨𝐫𝐫𝐢𝐫 𝐧𝐨𝐬 𝐝𝐢𝐚𝐬 𝐝𝐢𝐟í𝐜𝐞𝐢𝐬, 𝐪𝐮𝐞 𝐜𝐮𝐢𝐝𝐞 𝐝𝐨 𝐬𝐞𝐮 𝐜𝐨𝐫𝐚çã𝐨 𝐞 𝐪𝐮𝐞 𝐭𝐞 𝐥𝐞𝐦𝐛𝐫𝐞 𝐭𝐨𝐝𝐨𝐬 𝐨𝐬 𝐝𝐢𝐚𝐬 𝐝𝐨 𝐪𝐮𝐚𝐧𝐭𝐨 𝐯𝐨𝐜ê é 𝐞𝐬𝐩𝐞𝐜𝐢𝐚𝐥, 𝐢𝐧𝐜𝐫í𝐯𝐞𝐥 𝐞 𝐦𝐚𝐫𝐚𝐯𝐢𝐥𝐡𝐨𝐬𝐚. 𝐐𝐮𝐞 𝐬𝐞𝐮 𝐧𝐨𝐯𝐨 𝐜𝐢𝐜𝐥𝐨 𝐬𝐞𝐣𝐚 𝐭ã𝐨 𝐥𝐢𝐧𝐝𝐨 𝐪𝐮𝐚𝐧𝐭𝐨 𝐨 𝐬𝐞𝐮 𝐜𝐨𝐫𝐚çã𝐨 𝐞 𝐭ã𝐨 𝐞𝐬𝐩𝐞𝐜𝐢𝐚𝐥 𝐪𝐮𝐚𝐧𝐭𝐨 𝐯𝐨𝐜ê é 𝐩𝐚𝐫𝐚 𝐦𝐢𝐦 𝐞 𝐬𝐞 𝐃𝐞𝐮𝐬 𝐩𝐞𝐫𝐦𝐢𝐭𝐢𝐫, 𝐪𝐮𝐞 𝐞𝐮 𝐩𝐨𝐬𝐬𝐚 𝐜𝐨𝐦𝐞𝐦𝐨𝐫𝐚𝐫 𝐦𝐮𝐢𝐭𝐨𝐬 𝐨𝐮𝐭𝐫𝐨𝐬 𝐚𝐧𝐢𝐯𝐞𝐫𝐬á𝐫𝐢𝐨𝐬 𝐚𝐨 𝐬𝐞𝐮 𝐥𝐚𝐝𝐨, 𝐬𝐞𝐠𝐮𝐫𝐚𝐧𝐝𝐨 𝐬𝐮𝐚 𝐦ã𝐨 𝐞 𝐟𝐚𝐳𝐞𝐧𝐝𝐨 𝐯𝐨𝐜ê 𝐬𝐞 𝐬𝐞𝐧𝐭𝐢𝐫 𝐚 𝐦𝐮𝐥𝐡𝐞𝐫 𝐦𝐚𝐢𝐬 𝐚𝐦𝐚𝐝𝐚 𝐝𝐞𝐬𝐭𝐞 𝐦𝐮𝐧𝐝𝐨. 🥹🎂♥️🥳</p>
+   <button class="next">👉🏼𝐩𝐫ó𝐱𝐢𝐦𝐨♥️</button>
+  </div>
+ </section>
+
+ <section class="scene birthday" data-scene="2">
+  <div class="panel">
+   <div class="ornament">🎈 💗 ✨ 🎂 🌷</div>
+   <p class="message">𝐅𝐞𝐥𝐢𝐳 𝐚𝐧𝐢𝐯𝐞𝐫𝐬á𝐫𝐢𝐨 𝐦𝐢𝐧𝐡𝐚 𝐯𝐢𝐝𝐚𝐡 𝐪𝐮𝐞 𝐬𝐞𝐮 𝐬𝐨𝐫𝐫𝐢𝐬𝐨 𝐧𝐮𝐧𝐜𝐚 𝐩𝐞𝐫𝐜𝐚 𝐨 𝐛𝐫𝐢𝐥𝐡𝐨 𝐯𝐨𝐜ê 𝐦𝐞𝐫𝐞𝐜𝐞 𝐨 𝐦𝐮𝐧𝐝𝐨, 𝐞 𝐞𝐮 𝐚𝐝𝐨𝐫𝐚𝐫𝐢𝐚 𝐭𝐞𝐫 𝐚 𝐨𝐩𝐨𝐫𝐭𝐮𝐧𝐢𝐝𝐚𝐝𝐞 𝐝𝐞 𝐭𝐞 𝐨𝐟𝐞𝐫𝐞𝐜𝐞𝐫 𝐨 𝐦𝐞𝐥𝐡𝐨𝐫 𝐝𝐞 𝐦𝐢𝐦. ♥️🥹🌹</p>
+   <p class="subline">𝐌𝐨𝐡 𝐯𝐜 𝐚𝐜𝐡𝐨𝐮 𝐪𝐮𝐞 𝐬ó 𝐞𝐫𝐚 𝐬ó 𝐢𝐬𝐬𝐨? 🤭♥️</p>
+   <p class="message" style="margin-top:22px">𝐀𝐩𝐞𝐫𝐭𝐚 𝐧𝐨 𝐛𝐨𝐭ã𝐨 𝐝𝐞 👉🏼𝐩𝐫ó𝐱𝐢𝐦𝐨♥️ 𝐚 𝐛𝐚𝐢𝐱𝐨 𝐦𝐨𝐡👇🏼🤭💕</p>
+   <button class="next">👉🏼𝐩𝐫ó𝐱𝐢𝐦𝐨♥️</button>
+  </div>
+ </section>
+
+ <section class="scene romance" data-scene="3">
+  <div class="panel message">
+   <div class="ornament">♥️ 🥰 ✨ 💖 🥹</div>
+   <p>𝐌𝐞𝐮 𝐚𝐦𝐨𝐫, 𝐬𝐚𝐛𝐞 𝐨 𝐪𝐮𝐞 𝐞𝐮 𝐚𝐜𝐡𝐨 𝐦𝐚𝐢𝐬 𝐥𝐢𝐧𝐝𝐨 𝐞𝐦 𝐧ó𝐬 𝐝𝐨𝐢𝐬? É 𝐪𝐮𝐞, 𝐝𝐞 𝐚𝐥𝐠𝐮𝐦𝐚 𝐟𝐨𝐫𝐦𝐚, 𝐩𝐚𝐫𝐞𝐜𝐞 𝐪𝐮𝐞 𝐟𝐨𝐦𝐨𝐬 𝐟𝐞𝐢𝐭𝐨𝐬 𝐮𝐦 𝐩𝐚𝐫𝐚 𝐨 𝐨𝐮𝐭𝐫𝐨 é 𝐜𝐨𝐦𝐨 𝐬𝐞 𝐞𝐮 𝐭𝐢𝐯𝐞𝐬𝐬𝐞 𝐞𝐧𝐜𝐨𝐧𝐭𝐫𝐚𝐝𝐨 𝐞𝐦 𝐯𝐨𝐜ê 𝐮𝐦𝐚 𝐩𝐚𝐫𝐭𝐞 𝐝𝐞 𝐦𝐢𝐦 𝐪𝐮𝐞 𝐞𝐬𝐭𝐚𝐯𝐚 𝐟𝐚𝐥𝐭𝐚𝐧𝐝𝐨 𝐬𝐨𝐦𝐨𝐬 𝐭ã𝐨 𝐩𝐚𝐫𝐞𝐜𝐢𝐝𝐨𝐬, 𝐭𝐞𝐦𝐨𝐬 𝐭𝐚𝐧𝐭𝐚𝐬 𝐜𝐨𝐢𝐬𝐚𝐬 𝐞𝐦 𝐜𝐨𝐦𝐮𝐦 𝐞 𝐮𝐦𝐚 𝐜𝐨𝐧𝐞𝐱ã𝐨 𝐭ã𝐨 𝐞𝐬𝐩𝐞𝐜𝐢𝐚𝐥 𝐪𝐮𝐞, à𝐬 𝐯𝐞𝐳𝐞𝐬, 𝐩𝐚𝐫𝐞𝐜𝐞 𝐚𝐭é 𝐪𝐮𝐞 𝐧𝐨𝐬𝐬𝐚𝐬 𝐚𝐥𝐦𝐚𝐬 𝐣á 𝐬𝐞 𝐜𝐨𝐧𝐡𝐞𝐜𝐢𝐚𝐦 𝐚𝐧𝐭𝐞𝐬 𝐦𝐞𝐬𝐦𝐨 𝐝𝐞 𝐧𝐨𝐬𝐬𝐨𝐬 𝐜𝐚𝐦𝐢𝐧𝐡𝐨𝐬 𝐬𝐞 𝐜𝐫𝐮𝐳𝐚𝐫𝐞𝐦 é 𝐨 𝐦𝐚𝐢𝐬 𝐢𝐧𝐜𝐫í𝐯𝐞𝐥 é 𝐚 𝐦𝐚𝐧𝐞𝐢𝐫𝐚 𝐜𝐨𝐦𝐨 𝐚 𝐠𝐞𝐧𝐭𝐞 𝐬𝐞 𝐞𝐧𝐭𝐞𝐧𝐝𝐞 𝐩𝐚𝐫𝐞𝐜𝐞 𝐪𝐮𝐞 𝐧ã𝐨 𝐩𝐫𝐞𝐜𝐢𝐬𝐚𝐦𝐨𝐬 𝐝𝐞 𝐦𝐮𝐢𝐭𝐨 𝐩𝐚𝐫𝐚 𝐬𝐚𝐛𝐞𝐫 𝐨 𝐪𝐮𝐞 𝐨 𝐨𝐮𝐭𝐫𝐨 𝐞𝐬𝐭á 𝐬𝐞𝐧𝐭𝐢𝐧𝐝𝐨, 𝐩𝐞𝐧𝐬𝐚𝐧𝐝𝐨 𝐨𝐮 𝐪𝐮𝐞𝐫𝐞𝐧𝐝𝐨 𝐝𝐢𝐳𝐞𝐫 𝐭𝐞𝐦𝐨𝐬 𝐮𝐦𝐚 𝐬𝐢𝐧𝐭𝐨𝐧𝐢𝐚 𝐪𝐮𝐞 é 𝐝𝐢𝐟í𝐜𝐢𝐥 𝐞𝐱𝐩𝐥𝐢𝐜𝐚𝐫, 𝐦𝐚𝐬 𝐦𝐮𝐢𝐭𝐨 𝐟á𝐜𝐢𝐥 𝐝𝐞 𝐬𝐞𝐧𝐭𝐢𝐫 é 𝐜𝐨𝐦𝐨 𝐬𝐞 𝐯𝐨𝐜ê 𝐟𝐚𝐥𝐚𝐬𝐬𝐞 𝐚 𝐦𝐢𝐧𝐡𝐚 𝐥í𝐧𝐠𝐮𝐚, 𝐞𝐧𝐭𝐞𝐧𝐝𝐞𝐬𝐬𝐞 𝐦𝐞𝐮 𝐣𝐞𝐢𝐭𝐨 𝐞 𝐞𝐧𝐱𝐞𝐫𝐠𝐚𝐬𝐬𝐞 𝐜𝐨𝐢𝐬𝐚𝐬 𝐞𝐦 𝐦𝐢𝐦 𝐪𝐮𝐞 𝐭𝐚𝐥𝐯𝐞𝐳 𝐧𝐢𝐧𝐠𝐮é𝐦 𝐦𝐚𝐢𝐬 𝐜𝐨𝐧𝐬𝐢𝐠𝐚 𝐞𝐧𝐱𝐞𝐫𝐠𝐚𝐫. 🥹♥️✨</p>
+   <button class="next">👉🏼𝐩𝐫ó𝐱𝐢𝐦𝐨♥️</button>
+  </div>
+ </section>
+
+ <section class="scene romance" data-scene="4">
+  <div class="panel">
+   <div class="ornament">💖 🥰 ♥️ 🥹 ✨</div>
+   <h1>𝐄 𝐩ô ú𝐥𝐭𝐢𝐦𝐨 𝐦𝐨𝐡𝐯𝐢𝐝𝐚𝐚𝐚 𝐚𝐩𝐞𝐫𝐭𝐚 𝐞𝐦</h1>
+   <p class="message" style="margin-top:20px">👉🏼𝐩𝐫ó𝐱𝐢𝐦𝐨♥️ 𝐦𝐚𝐢𝐬 𝐮𝐦𝐚 𝐯𝐞𝐳 𝐦𝐞𝐮 𝐝𝐞𝐧𝐠𝐨 👇🏼🤗💕</p>
+   <button class="next">👉🏼𝐩𝐫ó𝐱𝐢𝐦𝐨♥️</button>
+  </div>
+ </section>
+
+ <section class="scene romance" data-scene="5">
+  <div class="panel proposal">
+   <div id="questionArea">
+    <div class="ornament">♥️ 🥰 😍 💖 🥹</div>
+    <h1 class="question">𝐀𝐦𝐨𝐫 𝐯𝐨𝐜ê 𝐚𝐜𝐞𝐢𝐭𝐚 𝐚 𝐧𝐚𝐦𝐨𝐫𝐚𝐫 𝐜𝐨𝐦𝐢𝐠𝐨?<br>🥺♥️</h1>
+    <div class="choices" id="choices">
+     <button class="choice" id="yesBtn">𝐒𝐢𝐦 ❤️</button>
+     <button class="choice" id="noBtn" type="button">𝐍ã𝐨 💔</button>
+    </div>
+   </div>
+   <div class="celebration" id="celebration" aria-live="polite">
+    <div class="ornament">💖 🥰 ♥️ 😍 🥹</div>
+    <p class="message">𝐀𝐚𝐚𝐚𝐚𝐚𝐡, 𝐦𝐞𝐮 𝐚𝐦𝐨𝐫𝐫𝐫 🥹😭❤️ 𝐎𝐛𝐫𝐢𝐠𝐚𝐝𝐨 𝐩𝐨𝐫 𝐚𝐜𝐞𝐢𝐭𝐚𝐫 𝐧𝐚𝐦𝐨𝐫𝐚𝐫 𝐜𝐨𝐦𝐢𝐠𝐨 𝐯𝐜 𝐧ã𝐨 𝐢𝐦𝐚𝐠𝐢𝐧𝐚 𝐨 𝐭𝐚𝐦𝐚𝐧𝐡𝐨 𝐝𝐚 𝐦𝐢𝐧𝐡𝐚 𝐟𝐞𝐥𝐢𝐜𝐢𝐝𝐚𝐝𝐞 𝐚𝐠𝐨𝐫𝐚 𝐩𝐫𝐨𝐦𝐞𝐭𝐨 𝐟𝐚𝐳𝐞𝐫 𝐨 𝐩𝐨𝐬𝐬í𝐯𝐞𝐥 𝐩𝐚𝐫𝐚 𝐭𝐞 𝐯𝐞𝐫 𝐬𝐨𝐫𝐫𝐢𝐧𝐝𝐨, 𝐜𝐮𝐢𝐝𝐚𝐫 𝐝𝐞 𝐯𝐜, 𝐫𝐞𝐬𝐩𝐞𝐢𝐭𝐚𝐫 𝐬𝐞𝐮𝐬 𝐬𝐞𝐧𝐭𝐢𝐦𝐞𝐧𝐭𝐨𝐬 𝐞 𝐭𝐞 𝐩𝐫𝐨𝐩𝐨𝐫𝐜𝐢𝐨𝐧𝐚𝐫 𝐦𝐨𝐦𝐞𝐧𝐭𝐨𝐬 𝐢𝐧𝐜𝐫í𝐯𝐞𝐢𝐬 𝐪𝐮𝐞 𝐞𝐬𝐬𝐞 𝐬𝐞𝐣𝐚 𝐨 𝐜𝐨𝐦𝐞ç𝐨 𝐝𝐞 𝐮𝐦𝐚 𝐡𝐢𝐬𝐭ó𝐫𝐢𝐚 𝐥𝐢𝐧𝐝𝐚, 𝐜𝐡𝐞𝐢𝐚 𝐝𝐞 𝐚𝐦𝐨𝐫, 𝐜𝐚𝐫𝐢𝐧𝐡𝐨, 𝐜𝐮𝐦𝐩𝐥𝐢𝐜𝐢𝐝𝐚𝐝𝐞 𝐞 𝐟𝐞𝐥𝐢𝐜𝐢𝐝𝐚𝐝𝐞 𝐞𝐮 𝐞𝐬𝐜𝐨𝐥𝐡𝐨 𝐯𝐜 𝐡𝐨𝐣𝐞 𝐞 𝐪𝐮𝐞𝐫𝐨 𝐜𝐨𝐧𝐭𝐢𝐧𝐮𝐚𝐫 𝐞𝐬𝐜𝐨𝐥𝐡𝐞𝐧𝐝𝐨 𝐭𝐨𝐝𝐨𝐬 𝐨𝐬 𝐝𝐢𝐚𝐬 𝐨𝐛𝐫𝐢𝐠𝐚𝐝𝐨 𝐩𝐨𝐫 𝐦𝐞 𝐝𝐚𝐫 𝐞𝐬𝐬𝐚 𝐨𝐩𝐨𝐫𝐭𝐮𝐧𝐢𝐝𝐚𝐝𝐞 𝐝𝐞 𝐬𝐞𝐫 𝐬𝐞𝐮 𝐧𝐚𝐦𝐨𝐫𝐚𝐝𝐨. 𝐄𝐮 𝐭𝐞 𝐚𝐦𝐨 𝐦𝐮𝐢𝐭𝐨 𝐦𝐢𝐧𝐡𝐚 𝐯𝐢𝐝𝐚𝐡 𝐞 𝐭𝐞 𝐚𝐝𝐨𝐫𝐨 𝐦𝐮𝐢𝐭𝐨 𝐦𝐢𝐧𝐡𝐚 𝐩𝐫𝐢𝐧𝐜𝐞𝐬𝐚 𝐨𝐛𝐫𝐢𝐠𝐚𝐝𝐚 𝐩𝐨𝐫 𝐭𝐮𝐝𝐨 𝐭𝐚 𝐯𝐜 𝐞 𝐦𝐢𝐧𝐡𝐚 𝐩𝐞𝐬𝐬𝐨𝐢𝐧𝐡𝐚 𝐦𝐮𝐢𝐭𝐨 𝐞𝐬𝐩𝐞𝐜𝐢𝐚𝐥 🥹💍♥️😘💕</p>
+    <p class="message second">𝐀𝐩𝐫𝐨𝐯𝐞𝐢𝐭𝐞 𝐨 𝐬𝐞𝐮 𝐝𝐢𝐚 𝐦𝐞𝐮 𝐚𝐦𝐨𝐫 𝐯𝐜 𝐦𝐞𝐫𝐞𝐜𝐞 𝐭𝐮𝐝𝐨 𝐝𝐞 𝐛𝐨𝐦 𝐞 𝐝𝐞 𝐦𝐞𝐥𝐡𝐨𝐫 𝐪𝐮𝐞 𝐃𝐞𝐮𝐬 𝐚𝐛𝐞𝐧ç𝐨𝐞 𝐬𝐞𝐦𝐩𝐫𝐞 𝐯𝐜 𝐞 𝐪𝐮𝐞𝐦 𝐯𝐜 𝐚𝐦𝐚𝐫 𝐦𝐨𝐡 𝐚𝐩𝐫𝐨𝐯𝐞𝐢𝐭𝐞 𝐨 𝐬𝐞𝐮 𝐝𝐢𝐚 𝐦𝐞𝐮 𝐜𝐨𝐫𝐚çã𝐨. 𝐅𝐞𝐥𝐢𝐳 𝐚𝐧𝐢𝐯𝐞𝐫𝐬á𝐫𝐢𝐨 𝐦𝐲 𝐯𝐢𝐝𝐚𝐡. 🥹🥳🎂♥️</p>
+   </div>
+  </div>
+ </section>
+</div>
+<script>
+(() => {
+ const scenes=[...document.querySelectorAll('.scene')];
+ const dots=[...document.querySelectorAll('#progress span')];
+ const floaties=document.getElementById('floaties');
+ let current=0,accepted=false;
+ const birthday=['🎈','🎂','🥳','🤍','✨','🎉','🌷','💗'];
+ const love=['♥️','🥰','😍','💖','🥹','✨','💕'];
+ const random=(min,max)=>Math.random()*(max-min)+min;
+
+ function fillFloaties(){
+  floaties.innerHTML='';
+  const list=current<3?birthday:love;
+  for(let i=0;i<12;i++){
+   const el=document.createElement('span');
+   el.className='floaty';el.textContent=list[i%list.length];
+   el.style.left=(Math.random()<.5?random(2,14):random(86,97))+'%';
+   el.style.fontSize=random(17,34)+'px';
+   el.style.setProperty('--dur',random(11,21)+'s');
+   el.style.setProperty('--delay',(-random(0,18))+'s');
+   el.style.setProperty('--drift',random(-45,45)+'px');
+   floaties.appendChild(el);
+  }
+ }
+ function showScene(index){
+  scenes[current].classList.remove('active');
+  current=index;
+  scenes[current].classList.add('active');
+  dots.forEach((dot,i)=>dot.classList.toggle('on',i===current));
+  fillFloaties();
+  window.scrollTo({top:0,behavior:'auto'});
+ }
+ document.querySelectorAll('.next').forEach(btn=>btn.addEventListener('click',()=>{
+  if(current<scenes.length-1)showScene(current+1);
+ }));
+
+ function sparkles(){
+  for(let i=0;i<14;i++){
+   const s=document.createElement('i');s.className='sparkle';
+   s.style.left=(Math.random()<.5?random(2,15):random(85,98))+'%';
+   s.style.top=random(5,95)+'%';
+   s.style.animationDelay=(-random(0,4))+'s';
+   document.body.appendChild(s);
+  }
+ }
+ const no=document.getElementById('noBtn');
+ function moveNo(){
+  if(accepted||current!==5)return;
+  const margin=12;
+  const maxLeft=Math.max(margin,window.innerWidth-no.offsetWidth-margin);
+  const maxTop=Math.max(80,window.innerHeight-no.offsetHeight-margin);
+  no.style.position='fixed';
+  no.style.left=random(margin,maxLeft)+'px';
+  no.style.top=random(75,maxTop)+'px';
+ }
+ no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')moveNo()});
+ no.addEventListener('click',e=>{e.preventDefault();moveNo()});
+ no.addEventListener('touchstart',e=>{e.preventDefault();moveNo()},{passive:false});
+
+ function confetti(){
+  for(let i=0;i<75;i++){
+   const c=document.createElement('i');c.className='confetti';
+   c.style.left=Math.random()*100+'%';
+   c.style.background=['#ffd8e6','#f5d99b','#fff4fa','#d8b8ef','#f08aaa'][i%5];
+   c.style.setProperty('--fall',random(2.6,5.5)+'s');
+   c.style.setProperty('--x',random(-100,100)+'px');
+   c.style.animationDelay=random(0,.7)+'s';
+   document.body.appendChild(c);setTimeout(()=>c.remove(),6200);
+  }
+  for(let i=0;i<35;i++){
+   const e=document.createElement('span');e.className='celebrate-emoji';
+   e.textContent=['💖','🥰','♥️','😍','🥹','🎊','💕'][i%7];
+   e.style.left=Math.random()*100+'%';
+   e.style.fontSize=random(20,48)+'px';
+   e.style.setProperty('--speed',random(3.2,6)+'s');
+   e.style.setProperty('--side',random(-70,70)+'px');
+   e.style.animationDelay=random(0,1)+'s';
+   document.body.appendChild(e);setTimeout(()=>e.remove(),6500);
+  }
+ }
+ document.getElementById('yesBtn').addEventListener('click',()=>{
+  if(accepted)return;
+  accepted=true;no.style.display='none';
+  const question=document.getElementById('questionArea');
+  question.style.display='none';
+  document.getElementById('celebration').classList.add('show');
+  confetti();fillFloaties();
+ });
+ window.addEventListener('resize',()=>{
+  if(no.style.position==='fixed'&&!accepted)moveNo();
+ });
+ sparkles();fillFloaties();
+})();
+</script>
+</body>
+</html>
